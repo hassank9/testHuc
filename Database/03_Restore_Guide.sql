@@ -1,0 +1,10 @@
+﻿-- Reference commands: run only as an authorized SQL Server administrator.
+-- Restore to a NEW database. Do not overwrite the working database.
+-- First identify logical file names and inspect the backup:
+-- RESTORE FILELISTONLY FROM DISK = N'C:\SQLBackups\HucDoc_YYYYMMDD_HHMMSS.bak';
+-- RESTORE VERIFYONLY FROM DISK = N'C:\SQLBackups\HucDoc_YYYYMMDD_HHMMSS.bak' WITH CHECKSUM;
+-- In SSMS Restore Database, choose a NEW destination e.g. HucDoc_Recovery.
+-- Under Files, relocate EVERY file to unused file paths.
+-- Leave overwrite/replace disabled.
+-- After restore, check the new database and its permissions, then connect HucDoc
+-- with the database name HucDoc_Recovery. Never restore over production while clients are using it.

@@ -1,0 +1,11 @@
+HucDoc 6.4.1 — Template publication fix
+Database schema remains 8; no migration or reseeding is required.
+Root cause: imported templates are inserted with Active=0 and native-binding save previously never activated them.
+Changes: explicit activation of already-bound inactive templates, optional activation during native Word save, clear gallery state, consistent publication validation, permission and optimistic version guards.
+Release publish: succeeded, win-x64 (.NET 8 Desktop Runtime required).
+Windows-targeted SmokeTests compilation: succeeded, 0 errors, 0 warnings. Not executed on Linux.
+Portable regression checks: 83 passed, including publication checks.
+Policy checks: 43 passed.
+Static structure / Open XML template checks: passed.
+No live Windows WPF, Word COM, or SQL Server execution was possible in this environment.
+See Tools/ACCEPTANCE_V6_4_1_AR.md for Windows acceptance tests, including existing disabled but bound templates, direct use, unchanged archive and version, and reactivation.

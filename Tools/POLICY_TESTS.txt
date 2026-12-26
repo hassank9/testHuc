@@ -1,0 +1,45 @@
+PASS owner saves draft
+PASS owner submits
+PASS other creator blocked
+PASS no skip to review
+PASS reviewer completes review
+PASS creator cannot self-review without grant
+PASS reviewer returns
+PASS returned can be corrected
+PASS reviewed locked
+PASS approver rejects
+PASS approver returns
+PASS sent request cannot be cancelled by creator
+PASS owner cancels own draft
+PASS Rejected is terminal: Preparing
+PASS Rejected is terminal: Review
+PASS Rejected is terminal: Reviewed
+PASS Rejected is terminal: Returned
+PASS Rejected is terminal: Rejected
+PASS Rejected is terminal: Cancelled
+PASS Cancelled is terminal: Preparing
+PASS Cancelled is terminal: Review
+PASS Cancelled is terminal: Reviewed
+PASS Cancelled is terminal: Returned
+PASS Cancelled is terminal: Rejected
+PASS Cancelled is terminal: Cancelled
+PASS Issued is terminal: Preparing
+PASS Issued is terminal: Review
+PASS Issued is terminal: Reviewed
+PASS Issued is terminal: Returned
+PASS Issued is terminal: Rejected
+PASS Issued is terminal: Cancelled
+31 assertions passed.
+PASS draft and returned share work queue
+PASS review and approval queue
+PASS issued queue
+PASS closed queue
+PASS owner can view
+PASS review and approval can see other owners
+PASS unrelated creator cannot open
+PASS draft preview independent of archive permission
+PASS issued preview needs archive permission
+PASS archive preview requires both grants
+PASS direct issue follows review policy
+PASS approval requires completed review
+43 total assertions passed.

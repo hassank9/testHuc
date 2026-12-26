@@ -1,0 +1,22 @@
+XML OK: HucDoc/HucDoc.csproj
+XML OK: HucDoc/App.xaml
+XML OK: HucDoc/MainWindow.xaml
+XML OK: Tools/PolicyTests/PolicyTests.csproj
+XML OK: Tools/SmokeTests/SmokeTests.csproj
+XML OK: Tools/RegressionTests/RegressionTests.csproj
+DOCX native field locations OK: 02_Certificate_Rank_EN.docx 12
+DOCX native field locations OK: 05_Multipage_Demo.docx 12
+DOCX native field locations OK: 02_Certificate_Rank_AR.docx 13
+DOCX unmarked test OK: 06_Unmarked_Binding_Demo.docx
+DOCX native field locations OK: 01_Certificate_EN.docx 8
+DOCX native field locations OK: 01_Certificate_AR.docx 9
+DOCX native field locations OK: 03_Transcript_AR.docx 16
+DOCX native field locations OK: 04_Bilingual_Demo.docx 12
+DOCX native field locations OK: 03_Transcript_EN.docx 15
+XLSX OK: Demo_Students_Import.xlsx
+V3 migration, invalid setter repair, V4 native Word entry points OK.
+Schema declarations and project layout OK.
+WARNING: compilation, SQL execution, and Windows runtime are NOT verified here.
+V5 migration structure and photo source OK
+Stage3 field, migration and student field sources OK
+V6 workflow schema, RTL source and module checks OK.

@@ -1,0 +1,13 @@
+HucDoc 6.4.1 / SQL Server / database schema 8
+Close every client. Back up the intended database and verify restore separately. Check USE in each script.
+Existing schema: SELECT MAX(Version) FROM dbo.SchemaInfo;
+8 -> no upgrade; 13_Verify_v6_3.sql.
+7 -> 12_Upgrade_v6_3.sql then 13_Verify_v6_3.sql.
+6 -> 10 then 12.
+5 -> 08 then 10 then 12.
+3 -> 07 then 08 then 10 then 12.
+2 -> 06 then 07 then 08 then 10 then 12.
+1 -> 04 then 06 then 07 then 08 then 10 then 12.
+New production database only -> 01 then 04 then 06 then 07 then 08 then 10 then 12.
+For existing HucDoc_Demo schema 7 use 12_Upgrade_v6_3_Demo.sql and 13_Verify_v6_3_Demo.sql; for schema 8 verify only. For older demo upgrade scripts, change USE in a copy. Never recreate or reseed an existing test database.
+Stop on first error. Expected DatabaseVersion = 8. Upgrade all clients together.

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+<ItemGroup>
+<Compile Include="../../HucDoc/Services/ExcelTemplateEngine.cs" Link="ExcelTemplateEngine.cs"/>
+<Compile Include="../../HucDoc/Services/DocumentPolicy.cs" Link="DocumentPolicy.cs"/>
+<Compile Include="../../HucDoc/Services/SignerRecord.cs" Link="SignerRecord.cs"/>
+</ItemGroup>
+</Project>

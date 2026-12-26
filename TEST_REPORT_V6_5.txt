@@ -1,0 +1,228 @@
+HucDoc 6.5 — actual development checks
+Environment: Linux, .NET SDK 8.0.408; target net8.0-windows, WPF, win-x64 framework-dependent.
+Database schema unchanged: 8. No migration or live database edits.
+Windows GUI, SQL Server execution, Microsoft Word/Excel COM, WIA, physical printing and scheduled task execution could NOT be tested here. Windows SmokeTests were compiled, not executed. Visual UI layout has not been rendered on Windows.
+XLSX package engine checks ran against both supplied real workbooks, in memory only; originals unchanged, no student data included in distribution. The portable test substitutes the WPF image-decoder contract with a known PNG; Windows image decoding and COM selection require local acceptance.
+
+=== PUBLISH ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  HucDoc -> /workspace/scratch/11fcd9e42638/work/HucDocV6_5/HucDoc/bin/Release/net8.0-windows/win-x64/HucDoc.dll
+  HucDoc -> /tmp/huc65pub/
+
+=== EXCEL ===
+PASS vertical range
+PASS multi-column invalid
+PASS Excel max coordinate
+PASS manual signing date
+PASS single-sheet workbook exact mapping round-trip
+PASS single-sheet workbook selected name
+PASS single-sheet workbook handwritten date blank
+PASS single-sheet workbook course names and unused slot cleared
+PASS single-sheet workbook numeric marks
+PASS single-sheet workbook credits
+PASS single-sheet workbook weighted average and total units
+PASS single-sheet workbook formulas retained
+PASS single-sheet workbook merge layout retained
+PASS single-sheet workbook styles byte-identical
+PASS single-sheet workbook print area retained
+PASS single-sheet workbook no silent overflow
+PASS single-sheet workbook missing grade blocks issue
+PASS single-sheet workbook blank preview works
+PASS single-sheet workbook clears only bound picture
+PASS single-sheet workbook preserves other pictures
+PASS single-sheet workbook picture layout kept
+PASS single-sheet workbook original untouched
+PASS complex two-sheet workbook exact mapping round-trip
+PASS complex two-sheet workbook selected name
+PASS complex two-sheet workbook handwritten date blank
+PASS complex two-sheet workbook course names and unused slot cleared
+PASS complex two-sheet workbook numeric marks
+PASS complex two-sheet workbook credits
+PASS complex two-sheet workbook weighted average and total units
+PASS complex two-sheet workbook formulas retained
+PASS complex two-sheet workbook merge layout retained
+PASS complex two-sheet workbook styles byte-identical
+PASS complex two-sheet workbook print area retained
+PASS complex two-sheet workbook no silent overflow
+PASS complex two-sheet workbook missing grade blocks issue
+PASS complex two-sheet workbook blank preview works
+PASS complex two-sheet workbook formula cannot be overwritten
+PASS complex two-sheet workbook clears only bound picture
+PASS complex two-sheet workbook preserves other pictures
+PASS complex two-sheet workbook picture layout kept
+PASS complex two-sheet workbook original untouched
+41 Excel engine checks passed.
+
+=== REGRESSION ===
+PASS new graduate ID typed NULL
+PASS @rev NULL typed binary(8), never nvarchar
+PASS @sr NULL typed binary(8), never nvarchar
+PASS optional university order typed NULL
+PASS optional photo typed varbinary(max)
+PASS existing rowversion remains binary
+PASS bare IPv4 resolves to TCP default port
+PASS SQL authentication and database
+PASS secure TLS defaults
+PASS connection status must not expose SQL password
+PASS custom port and Windows authentication
+PASS 10_Upgrade_v6_1.sql syntax 
+PASS 11_Verify_v6_1.sql syntax 
+PASS 12_Upgrade_v6_3.sql syntax 
+PASS 13_Verify_v6_3.sql syntax 
+PASS 12_Upgrade_v6_3_Demo.sql syntax 
+PASS 13_Verify_v6_3_Demo.sql syntax 
+PASS graduate insert/update SQL syntax 
+PASS no order relationship insert when absent
+PASS Arabic signer name and position preserve exact values
+PASS English signer name and position
+PASS missing title adds no extra line
+PASS signer slot detection
+PASS independent signer slots
+PASS clear one slot without affecting others
+PASS student templates exclude graduates
+PASS graduate templates exclude students
+PASS shared scope and invalid scope
+PASS legacy electronic signature mappings are blocked
+PASS manual signature slot does not remove names or personal photos
+PASS Arabic and Persian grades
+PASS empty score distinct from zero; range boundaries
+PASS reject invalid grade 101
+PASS reject invalid grade -1
+PASS reject invalid grade 2.345
+PASS reject invalid grade xyz
+PASS reject invalid grade 100.01
+PASS 03_Verify_Demo_Data.sql SQL syntax 
+PASS 02_Populate_Demo_Data.sql SQL syntax 
+PASS 01_Create_HucDoc_Demo.sql SQL syntax 
+PASS 1000 unique planned people
+PASS 8 native demo templates
+PASS DEMO_rank_en.docx Open XML structure 
+PASS DEMO_rank_en.docx native responsible control
+PASS DEMO_rank_en.docx manual signature slot is blank
+PASS DEMO_certificate_en.docx Open XML structure 
+PASS DEMO_certificate_en.docx native responsible control
+PASS DEMO_certificate_en.docx manual signature slot is blank
+PASS DEMO_study_en.docx Open XML structure 
+PASS DEMO_study_en.docx native responsible control
+PASS DEMO_study_en.docx manual signature slot is blank
+PASS DEMO_certificate_ar.docx Open XML structure 
+PASS DEMO_certificate_ar.docx native responsible control
+PASS DEMO_certificate_ar.docx manual signature slot is blank
+PASS DEMO_rank_ar.docx Open XML structure 
+PASS DEMO_rank_ar.docx native responsible control
+PASS DEMO_rank_ar.docx manual signature slot is blank
+PASS DEMO_transcript_ar.docx Open XML structure 
+PASS DEMO_transcript_ar.docx native responsible control
+PASS DEMO_transcript_ar.docx manual signature slot is blank
+PASS DEMO_study_ar.docx Open XML structure 
+PASS DEMO_study_ar.docx native responsible control
+PASS DEMO_study_ar.docx manual signature slot is blank
+PASS DEMO_transcript_en.docx Open XML structure 
+PASS DEMO_transcript_en.docx native responsible control
+PASS DEMO_transcript_en.docx manual signature slot is blank
+66 regression checks passed.
+PASS server drive backup path
+PASS server UNC backup path
+PASS relative backup path rejected
+PASS document request queue query syntax
+70 total regression checks passed.
+PASS custom one-field template ready; case-insensitive bindings
+PASS three-field imported template ready
+PASS course-only template not blocked by zero mapping count
+PASS unbound template stays disabled
+PASS obsolete markers block publication
+PASS unmapped native location blocks publication
+PASS unused mapping blocks publication
+PASS duplicate mapping blocks publication
+PASS inactive document type blocks publication
+PASS binding save explicitly activates or preserves state
+PASS existing inactive template visible activation pathway
+PASS publication locks and optimistic version check
+PASS activation alone does not modify file content or mappings
+83 total regression checks passed including publication.
+
+=== POLICY ===
+PASS owner saves draft
+PASS owner submits
+PASS other creator blocked
+PASS no skip to review
+PASS reviewer completes review
+PASS creator cannot self-review without grant
+PASS reviewer returns
+PASS returned can be corrected
+PASS reviewed locked
+PASS approver rejects
+PASS approver returns
+PASS sent request cannot be cancelled by creator
+PASS owner cancels own draft
+PASS Rejected is terminal: Preparing
+PASS Rejected is terminal: Review
+PASS Rejected is terminal: Reviewed
+PASS Rejected is terminal: Returned
+PASS Rejected is terminal: Rejected
+PASS Rejected is terminal: Cancelled
+PASS Cancelled is terminal: Preparing
+PASS Cancelled is terminal: Review
+PASS Cancelled is terminal: Reviewed
+PASS Cancelled is terminal: Returned
+PASS Cancelled is terminal: Rejected
+PASS Cancelled is terminal: Cancelled
+PASS Issued is terminal: Preparing
+PASS Issued is terminal: Review
+PASS Issued is terminal: Reviewed
+PASS Issued is terminal: Returned
+PASS Issued is terminal: Rejected
+PASS Issued is terminal: Cancelled
+31 assertions passed.
+PASS draft and returned share work queue
+PASS review and approval queue
+PASS issued queue
+PASS closed queue
+PASS owner can view
+PASS review and approval can see other owners
+PASS unrelated creator cannot open
+PASS draft preview independent of archive permission
+PASS issued preview needs archive permission
+PASS archive preview requires both grants
+PASS direct issue follows review policy
+PASS approval requires completed review
+43 total assertions passed.
+
+=== WINDOWS SMOKE PROJECT COMPILE (NOT EXECUTION) ===
+  Determining projects to restore...
+  Restored /workspace/scratch/11fcd9e42638/work/HucDocV6_5/HucDoc/HucDoc.csproj (in 346 ms).
+  1 of 2 projects are up-to-date for restore.
+  HucDoc -> /workspace/scratch/11fcd9e42638/work/HucDocV6_5/HucDoc/bin/Debug/net8.0-windows/HucDoc.dll
+  SmokeTests -> /workspace/scratch/11fcd9e42638/work/HucDocV6_5/Tools/SmokeTests/bin/Debug/net8.0-windows/SmokeTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:11.04
+
+=== STATIC PACKAGE CHECKS ===
+XML OK: HucDoc/HucDoc.csproj
+XML OK: HucDoc/App.xaml
+XML OK: HucDoc/MainWindow.xaml
+XML OK: Tools/ExcelTests/ExcelTests.csproj
+XML OK: Tools/PolicyTests/PolicyTests.csproj
+XML OK: Tools/SmokeTests/SmokeTests.csproj
+XML OK: Tools/RegressionTests/RegressionTests.csproj
+DOCX native field locations OK: 02_Certificate_Rank_EN.docx 12
+DOCX native field locations OK: 05_Multipage_Demo.docx 12
+DOCX native field locations OK: 02_Certificate_Rank_AR.docx 13
+DOCX unmarked test OK: 06_Unmarked_Binding_Demo.docx
+DOCX native field locations OK: 01_Certificate_EN.docx 8
+DOCX native field locations OK: 01_Certificate_AR.docx 9
+DOCX native field locations OK: 03_Transcript_AR.docx 16
+DOCX native field locations OK: 04_Bilingual_Demo.docx 12
+DOCX native field locations OK: 03_Transcript_EN.docx 15
+XLSX OK: Demo_Students_Import.xlsx
+V3 migration, invalid setter repair, V4 native Word entry points OK.
+Schema declarations and project layout OK.
+WARNING: compilation, SQL execution, and Windows runtime are NOT verified here.
+V5 migration structure and photo source OK
+Stage3 field, migration and student field sources OK
+V6 workflow schema, RTL source and module checks OK.

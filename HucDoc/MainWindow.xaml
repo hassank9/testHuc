@@ -1,0 +1,27 @@
+<Window x:Class="HucDoc.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="HucDoc | نظام التسجيل والوثائق" Width="1440" Height="900" MinWidth="800" MinHeight="500" WindowState="Maximized" FlowDirection="RightToLeft" FontSize="14">
+ <Grid FlowDirection="RightToLeft">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="242"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Border Background="White" BorderBrush="#E2E2E6" BorderThickness="0,0,1,0">
+   <DockPanel Margin="13,12">
+    <StackPanel DockPanel.Dock="Top" Margin="8,12,8,16">
+     <StackPanel Orientation="Horizontal"><Border Background="#D91F3C" CornerRadius="12" Width="45" Height="45" Margin="0,0,12,0"><Grid><TextBlock x:Name="DefaultLogo" Text="H" Foreground="White" FontSize="27" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FlowDirection="LeftToRight"/><Image x:Name="AppLogo" Visibility="Collapsed" Stretch="Uniform" Margin="3"/></Grid></Border><StackPanel><TextBlock Text="HucDoc" FontSize="24" FontWeight="Bold" Foreground="#20252E" FlowDirection="LeftToRight"/><TextBlock Text="التسجيل والوثائق" FontSize="12" Foreground="#81858B"/></StackPanel></StackPanel>
+     <Border Height="1" Background="#E8E8EB" Margin="0,19,0,0"/>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom"><Border Background="#F6F6F8" CornerRadius="10" Padding="12" Margin="0,7"><StackPanel><TextBlock x:Name="UserInfo" Foreground="#20252E" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock Text="الشبكة المحلية" Foreground="#81858B" FontSize="11" Margin="0,4"/></StackPanel></Border><Button Content="تسجيل الخروج" Click="Logout_Click" Foreground="#D91F3C" HorizontalContentAlignment="Center"/></StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="Nav"/></ScrollViewer>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Column="1">
+   <Grid.RowDefinitions><RowDefinition Height="92"/><RowDefinition Height="*"/><RowDefinition Height="34"/></Grid.RowDefinitions>
+   <Border Background="White" BorderBrush="#E5E5E9" BorderThickness="0,0,0,1">
+    <Grid Margin="26,0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <StackPanel VerticalAlignment="Center"><TextBlock Text="{Binding Title}" FontSize="26" FontWeight="Bold" TextAlignment="Left"/><TextBlock Text="{Binding Subtitle}" Foreground="#707782" FontSize="12" Margin="0,5,0,0" TextAlignment="Left"/></StackPanel>
+     <Border x:Name="ConnectionStatus" Grid.Column="1" Background="#EAF8F0" CornerRadius="18" Padding="12,7" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><Ellipse x:Name="ConnectionDot" Fill="#209B60" Width="8" Height="8" Margin="0,0,7,0"/><TextBlock x:Name="ConnectionBadge" Text="متصل بالخادم" Foreground="#167847" VerticalAlignment="Center" FontSize="12"/></StackPanel></Border>
+    </Grid>
+   </Border>
+   <ContentControl Grid.Row="1" x:Name="PageBody" Margin="22,20"/>
+   <Border Grid.Row="2" Background="White" BorderBrush="#E5E5E9" BorderThickness="0,1,0,0"><TextBlock Text="{Binding Status}" Foreground="#81858B" FontSize="12" Margin="22,0" VerticalAlignment="Center" FlowDirection="LeftToRight" TextAlignment="Right"/></Border>
+  </Grid>
+ </Grid>
+</Window>

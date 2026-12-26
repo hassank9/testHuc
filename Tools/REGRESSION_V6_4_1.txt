@@ -1,0 +1,86 @@
+PASS new graduate ID typed NULL
+PASS @rev NULL typed binary(8), never nvarchar
+PASS @sr NULL typed binary(8), never nvarchar
+PASS optional university order typed NULL
+PASS optional photo typed varbinary(max)
+PASS existing rowversion remains binary
+PASS bare IPv4 resolves to TCP default port
+PASS SQL authentication and database
+PASS secure TLS defaults
+PASS connection status must not expose SQL password
+PASS custom port and Windows authentication
+PASS 10_Upgrade_v6_1.sql syntax 
+PASS 11_Verify_v6_1.sql syntax 
+PASS 12_Upgrade_v6_3.sql syntax 
+PASS 13_Verify_v6_3.sql syntax 
+PASS 12_Upgrade_v6_3_Demo.sql syntax 
+PASS 13_Verify_v6_3_Demo.sql syntax 
+PASS graduate insert/update SQL syntax 
+PASS no order relationship insert when absent
+PASS Arabic signer name and position preserve exact values
+PASS English signer name and position
+PASS missing title adds no extra line
+PASS signer slot detection
+PASS independent signer slots
+PASS clear one slot without affecting others
+PASS student templates exclude graduates
+PASS graduate templates exclude students
+PASS shared scope and invalid scope
+PASS legacy electronic signature mappings are blocked
+PASS manual signature slot does not remove names or personal photos
+PASS Arabic and Persian grades
+PASS empty score distinct from zero; range boundaries
+PASS reject invalid grade 101
+PASS reject invalid grade -1
+PASS reject invalid grade 2.345
+PASS reject invalid grade xyz
+PASS reject invalid grade 100.01
+PASS 03_Verify_Demo_Data.sql SQL syntax 
+PASS 02_Populate_Demo_Data.sql SQL syntax 
+PASS 01_Create_HucDoc_Demo.sql SQL syntax 
+PASS 1000 unique planned people
+PASS 8 native demo templates
+PASS DEMO_rank_en.docx Open XML structure 
+PASS DEMO_rank_en.docx native responsible control
+PASS DEMO_rank_en.docx manual signature slot is blank
+PASS DEMO_certificate_en.docx Open XML structure 
+PASS DEMO_certificate_en.docx native responsible control
+PASS DEMO_certificate_en.docx manual signature slot is blank
+PASS DEMO_study_en.docx Open XML structure 
+PASS DEMO_study_en.docx native responsible control
+PASS DEMO_study_en.docx manual signature slot is blank
+PASS DEMO_certificate_ar.docx Open XML structure 
+PASS DEMO_certificate_ar.docx native responsible control
+PASS DEMO_certificate_ar.docx manual signature slot is blank
+PASS DEMO_rank_ar.docx Open XML structure 
+PASS DEMO_rank_ar.docx native responsible control
+PASS DEMO_rank_ar.docx manual signature slot is blank
+PASS DEMO_transcript_ar.docx Open XML structure 
+PASS DEMO_transcript_ar.docx native responsible control
+PASS DEMO_transcript_ar.docx manual signature slot is blank
+PASS DEMO_study_ar.docx Open XML structure 
+PASS DEMO_study_ar.docx native responsible control
+PASS DEMO_study_ar.docx manual signature slot is blank
+PASS DEMO_transcript_en.docx Open XML structure 
+PASS DEMO_transcript_en.docx native responsible control
+PASS DEMO_transcript_en.docx manual signature slot is blank
+66 regression checks passed.
+PASS server drive backup path
+PASS server UNC backup path
+PASS relative backup path rejected
+PASS document request queue query syntax
+70 total regression checks passed.
+PASS custom one-field template ready; case-insensitive bindings
+PASS three-field imported template ready
+PASS course-only template not blocked by zero mapping count
+PASS unbound template stays disabled
+PASS obsolete markers block publication
+PASS unmapped native location blocks publication
+PASS unused mapping blocks publication
+PASS duplicate mapping blocks publication
+PASS inactive document type blocks publication
+PASS binding save explicitly activates or preserves state
+PASS existing inactive template visible activation pathway
+PASS publication locks and optimistic version check
+PASS activation alone does not modify file content or mappings
+83 total regression checks passed including publication.

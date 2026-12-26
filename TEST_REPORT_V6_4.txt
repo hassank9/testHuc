@@ -1,0 +1,8 @@
+HucDoc 6.4.0 / database schema 8
+Actual verification:
+- Release publish win-x64, framework-dependent (.NET 8 Windows Desktop Runtime required): successful.
+- Windows-targeted SmokeTests and application compilation: successful, 0 warnings / 0 errors.
+- Cross-platform WorkflowPolicy: 43 assertions passed.
+- Cross-platform regression tests: 70 checks passed, including new demo and production migration syntax, request query syntax, backup path format, and existing grade/signer/template checks.
+- Static layout, project XML, DOCX integrity and XLSX integrity: passed.
+Limitations: Linux build environment; WPF UI, Microsoft Word COM/XPS rendering, installed printers/scanners, and a live SQL Server database (including concurrent requests, backups, and actual schema upgrade) were not run here. The Windows-targeted smoke executable is compiled, not executed. See Tools/ACCEPTANCE_V6_4_AR.md for end-to-end acceptance before production. New drafts preview using transient Word/XPS conversion and a DRAFT banner: the preview is deliberately marked as non-official, and the additional banner may shift pagination. Archived original Word bytes are retrieved without rendering from current data. Actual archived PDF is available when stored.

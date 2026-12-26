@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../HucDoc/Services/SignerRecord.cs" Link="SignerRecord.cs"/>
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.3.0"/>
+    <None Include="../../Demo/*.sql" Link="Demo/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="../../Demo/Templates/*.docx" Link="Demo/Templates/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="../../Demo/EXPECTED_COUNTS.json" Link="Demo/EXPECTED_COUNTS.json" CopyToOutputDirectory="PreserveNewest"/>
+    <Compile Include="../../HucDoc/Data.cs" Link="Data.cs"/>
+    <Compile Include="../../HucDoc/Models/Entities.cs" Link="Entities.cs"/>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.8"/>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.22"/>
+    <PackageReference Include="Microsoft.SqlServer.TransactSql.ScriptDom" Version="161.8901.0"/>
+    <None Include="../../Database/10_Upgrade_v6_1.sql" Link="10_Upgrade_v6_1.sql" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="../../Database/11_Verify_v6_1.sql" Link="11_Verify_v6_1.sql" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="../../HucDoc/GraduateEdit.cs" Link="GraduateEdit.source" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../../HucDoc/Services/DocumentPolicy.cs" Link="DocumentPolicy.cs"/>
+    <Compile Include="../../HucDoc/Services/GradeInput.cs" Link="GradeInput.cs"/>
+    <None Include="../../Database/12_Upgrade_v6_3.sql" Link="12_Upgrade_v6_3.sql" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="../../Database/13_Verify_v6_3.sql" Link="13_Verify_v6_3.sql" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="../../Database/12_Upgrade_v6_3_Demo.sql" Link="12_Upgrade_v6_3_Demo.sql" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="../../Database/13_Verify_v6_3_Demo.sql" Link="13_Verify_v6_3_Demo.sql" CopyToOutputDirectory="PreserveNewest"/>
+    <Compile Include="../../HucDoc/Services/BackupService.cs" Link="BackupService.cs"/>
+    <None Include="../../HucDoc/RequestWorkspace.cs" Link="RequestWorkspace.source" CopyToOutputDirectory="PreserveNewest"/>
+    <Compile Include="../../HucDoc/Services/TemplatePublicationRules.cs" Link="TemplatePublicationRules.cs"/>
+    <None Include="../../HucDoc/NativeWordWorkspace.cs" Link="NativeWordWorkspace.source" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="../../HucDoc/TemplatePages.cs" Link="TemplatePages.source" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="../../HucDoc/Services/TemplatePublication.cs" Link="TemplatePublication.source" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>

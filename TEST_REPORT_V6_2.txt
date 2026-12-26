@@ -1,0 +1,110 @@
+HucDoc 6.2.0 — build and regression report
+Target: net8.0-windows / WPF; .NET SDK 8.0.303; Linux cross-targeting Windows.
+Source is updated from 6.1, SQL schema stays 7.
+
+RELEASE BUILD
+  HucDoc -> /workspace/scratch/11fcd9e42638/work/HucDocV6_2/HucDoc/bin/Release/net8.0-windows/HucDoc.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.57
+
+FRAMEWORK-DEPENDENT PUBLISH (win-x64)
+  HucDoc -> /workspace/scratch/11fcd9e42638/work/HucDocV6_2/HucDoc/bin/Release/net8.0-windows/win-x64/HucDoc.dll
+  HucDoc -> /tmp/HucDoc62publish/
+
+REGRESSIONS: SQL syntax, SQL parameter typing, signer value & selection helpers, generated DOCX validation
+PASS new graduate ID typed NULL
+PASS @rev NULL typed binary(8), never nvarchar
+PASS @sr NULL typed binary(8), never nvarchar
+PASS optional university order typed NULL
+PASS optional photo typed varbinary(max)
+PASS existing rowversion remains binary
+PASS bare IPv4 resolves to TCP default port
+PASS SQL authentication and database
+PASS secure TLS defaults
+PASS connection status must not expose SQL password
+PASS custom port and Windows authentication
+PASS 10_Upgrade_v6_1.sql syntax 
+PASS 11_Verify_v6_1.sql syntax 
+PASS graduate insert/update SQL syntax 
+PASS no order relationship insert when absent
+PASS Arabic signer name and position preserve exact values
+PASS English signer name and position
+PASS missing title adds no extra line
+PASS signer slot detection
+PASS independent signer slots
+PASS clear one slot without affecting others
+PASS 03_Verify_Demo_Data.sql SQL syntax 
+PASS 02_Populate_Demo_Data.sql SQL syntax 
+PASS 01_Create_HucDoc_Demo.sql SQL syntax 
+PASS 1000 unique planned people
+PASS 8 native demo templates
+PASS DEMO_rank_en.docx Open XML structure 
+PASS DEMO_rank_en.docx native responsible control
+PASS DEMO_certificate_en.docx Open XML structure 
+PASS DEMO_certificate_en.docx native responsible control
+PASS DEMO_study_en.docx Open XML structure 
+PASS DEMO_study_en.docx native responsible control
+PASS DEMO_certificate_ar.docx Open XML structure 
+PASS DEMO_certificate_ar.docx native responsible control
+PASS DEMO_rank_ar.docx Open XML structure 
+PASS DEMO_rank_ar.docx native responsible control
+PASS DEMO_transcript_ar.docx Open XML structure 
+PASS DEMO_transcript_ar.docx native responsible control
+PASS DEMO_study_ar.docx Open XML structure 
+PASS DEMO_study_ar.docx native responsible control
+PASS DEMO_transcript_en.docx Open XML structure 
+PASS DEMO_transcript_en.docx native responsible control
+42 regression checks passed.
+
+WORKFLOW POLICY TESTS
+PASS owner saves draft
+PASS owner submits
+PASS other creator blocked
+PASS no skip to review
+PASS reviewer completes review
+PASS creator cannot self-review without grant
+PASS reviewer returns
+PASS returned can be corrected
+PASS reviewed locked
+PASS approver rejects
+PASS approver returns
+PASS sent request cannot be cancelled by creator
+PASS owner cancels own draft
+PASS Rejected is terminal: Preparing
+PASS Rejected is terminal: Review
+PASS Rejected is terminal: Reviewed
+PASS Rejected is terminal: Returned
+PASS Rejected is terminal: Rejected
+PASS Rejected is terminal: Cancelled
+PASS Cancelled is terminal: Preparing
+PASS Cancelled is terminal: Review
+PASS Cancelled is terminal: Reviewed
+PASS Cancelled is terminal: Returned
+PASS Cancelled is terminal: Rejected
+PASS Cancelled is terminal: Cancelled
+PASS Issued is terminal: Preparing
+PASS Issued is terminal: Review
+PASS Issued is terminal: Reviewed
+PASS Issued is terminal: Returned
+PASS Issued is terminal: Rejected
+PASS Issued is terminal: Cancelled
+31 assertions passed.
+
+SYNTHETIC DATA GENERATION EXPECTED COUNTS (not SQL execution)
+{
+  "people": 1000,
+  "students": 600,
+  "graduates": 400,
+  "subjects": 160,
+  "departments": 5,
+  "signatories": 9,
+  "templates": 8,
+  "courses": 24752,
+  "graduate_without_order": 57
+}
+All three demo scripts parsed with ScriptDom TSql160Parser (SQLCMD directive excluded). All eight demo DOCX files validated with OpenXmlValidator.
+No actual SQL Server service, Windows WPF runtime, Microsoft Word, scanner, printer or remote LAN workstation was available in this environment. The SQL demo dataset was not executed against SQL Server. Manual acceptance tests remain required before production.

@@ -1,0 +1,12 @@
+  HucDoc -> /workspace/scratch/11fcd9e42638/work/HucDocV6_4_1/HucDoc/bin/Release/net8.0-windows/win-x64/HucDoc.dll
+  HucDoc -> /tmp/huc641pub/
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  HucDoc -> /workspace/scratch/11fcd9e42638/work/HucDocV6_4_1/HucDoc/bin/Debug/net8.0-windows/win-x64/HucDoc.dll
+  SmokeTests -> /workspace/scratch/11fcd9e42638/work/HucDocV6_4_1/Tools/SmokeTests/bin/Debug/net8.0-windows/win-x64/SmokeTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.22
